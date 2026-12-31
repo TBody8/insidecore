@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsideCore — TikTok OAuth Callback</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0a0c10;
+      color: #f4f6fb;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: #12161f;
+      border: 1px solid #262e3d;
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+    h1 { font-size: 20px; margin: 0 0 10px; }
+    p { color: #9aa7bd; font-size: 14px; line-height: 1.5; }
+    code {
+      display: block;
+      margin: 16px 0;
+      padding: 12px;
+      background: #0a0c10;
+      border: 1px solid #262e3d;
+      border-radius: 8px;
+      color: #4dd0e1;
+      word-break: break-all;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>InsideCore Publisher</h1>
+    <p id="status">Completing TikTok authorization...</p>
+    <code id="query" style="display:none"></code>
+  </div>
+  <script>
+    (function () {
+      const qs = window.location.search || "";
+      const params = new URLSearchParams(qs);
+      const statusEl = document.getElementById("status");
+      const queryEl = document.getElementById("query");
+
+      if (params.get("code") || params.get("error")) {
+        statusEl.textContent = "Redirecting back to local InsideCore uploader (127.0.0.1:3850)...";
+        queryEl.textContent = qs;
+        queryEl.style.display = "block";
+        window.location.replace("http://127.0.0.1:3850/callback/" + qs);
+      } else {
+        statusEl.textContent = "InsideCore TikTok OAuth callback endpoint is active.";
+      }
+    })();
+  </script>
+</body>
+</html>
